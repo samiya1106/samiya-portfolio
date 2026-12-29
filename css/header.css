@@ -1,0 +1,106 @@
+/*
+ * Header: brand, navigation menu with sliding indicator, and the light/dark theme toggle.
+ */
+
+#hd {
+  position: fixed;
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  left: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 12px 10px 20px;
+  border-radius: 18px;
+  background: var(--hd);
+  border: 1px solid var(--bd);
+  box-shadow: 0 10px 30px #00000022;
+  z-index: 6;
+  opacity: 0;
+  transition: background .7s, border-color .7s;
+}
+
+#brand {
+  font: 600 15px Manrope, sans-serif;
+  letter-spacing: .18em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+#nav {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  position: relative;
+}
+
+#ind {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: var(--on);
+  transition: transform .55s cubic-bezier(.65, 0, .35, 1), width .55s cubic-bezier(.65, 0, .35, 1);
+  z-index: 0;
+}
+
+#nav a {
+  display: inline-block;
+  text-decoration: none;
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  padding: 8px 14px;
+  border-radius: 99px;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: color .3s;
+}
+
+#nav a.on {
+  color: var(--onf);
+}
+
+#nav a:hover:not(.on) {
+  background: #2e75b522;
+}
+
+#th {
+  transition: transform .35s, border-color .7s;
+}
+
+#th:hover {
+  transform: rotate(14deg) scale(1.07);
+}
+
+#th {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--bd);
+  background: none;
+  flex: none;
+  overflow: hidden;
+}
+
+#th svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 20px;
+  height: 20px;
+  stroke: var(--fg);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: transform .7s cubic-bezier(.4, 0, .2, 1), opacity .45s;
+}
+
+/* Pages after Home show the header immediately (set by js/boot.js / animation/arrival.js). */

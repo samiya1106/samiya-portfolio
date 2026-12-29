@@ -1,0 +1,59 @@
+/*
+ * Responsive rules for small screens and the reduced-motion preference.
+ */
+
+@media(max-width:760px) {
+  #hd {
+    left: 10px;
+    right: 10px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    row-gap: 6px;
+  }
+
+  #brand {
+    order: 1;
+    font-size: 13px;
+  }
+
+  #th {
+    order: 2;
+  }
+
+  #nav {
+    order: 3;
+    width: 100%;
+  }
+
+  #intro {
+    top: auto;
+    bottom: 12vh;
+    transform: none;
+  }
+
+  #intro p {
+    font-size: 14px;
+  }
+
+  #pn {
+    right: 0;
+    left: 0;
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    max-height: 46vh;
+    transform: translateY(110%);
+    border-radius: 14px 14px 0 0;
+  }
+
+  #pn.on {
+    transform: none;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * {
+    transition-duration: .01s!important;
+    animation-duration: .01s!important;
+  }
+}

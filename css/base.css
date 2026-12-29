@@ -1,0 +1,135 @@
+/*
+ * Base styles: colour themes (dark / light), page reset, canvas, loading screen and the no-WebGL fallback.
+ */
+
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body[data-th="dark"] {
+  --vg: #030a12b0;
+  --bg: #10304b;
+  --fg: #fff;
+  --mu: #d3dde8;
+  --ac: #8cb3d6;
+  --pnl: #122f48;
+  --pf: #fff;
+  --hd: #0a1a28cc;
+  --bd: #ffffff26;
+  --on: #2e75b5;
+  --onf: #fff;
+}
+
+body[data-th="light"] {
+  --vg: #8fa9c440;
+  --bg: #e1eaf3;
+  --fg: #000;
+  --mu: #4d4d4d;
+  --ac: #245d90;
+  --pnl: #fff;
+  --pf: #000;
+  --hd: #ffffffd9;
+  --bd: #d7d5d5;
+  --on: #2e75b5;
+  --onf: #fff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  font: 400 15px/1.6 Manrope, Helvetica, Arial, sans-serif;
+  color: var(--fg);
+  transition: background .7s, color .7s;
+}
+
+#gl {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+button,
+a {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 3px;
+}
+
+#ld {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, #07182a 0%, #1d4468 100%);
+  color: #fff;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* once the loading screen has been shown in this session, later pages never draw it */
+.ld-done #ld {
+  display: none;
+}
+
+#ld i {
+  display: block;
+  width: 180px;
+  height: 2px;
+  background: #ffffff30;
+}
+
+#ld i b {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #2e75b5;
+}
+
+body[data-th="dark"] .moon {
+  opacity: 0;
+  transform: rotate(-100deg) scale(.3);
+}
+
+body[data-th="light"] .sun {
+  opacity: 0;
+  transform: rotate(100deg) scale(.3);
+}
+
+body[data-th="dark"] {
+  --s1: #8cb3d6;
+  --s2: #fff;
+}
+
+body[data-th="light"] {
+  --s1: #0c1e2f;
+  --s2: #2e75b5;
+}
+
+#fb {
+  display: none;
+  position: fixed;
+  inset: 0;
+  padding: 10vw;
+  z-index: 60;
+  background: #fff;
+  color: #000;
+}

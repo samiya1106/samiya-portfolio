@@ -1,0 +1,41 @@
+/*
+ * Home page opening text.
+ */
+
+#intro {
+  position: fixed;
+  left: 6vw;
+  top: clamp(104px, 22vh, 250px);
+  max-width: min(560px, 88vw);
+  z-index: 5;
+  transition: opacity .8s;
+}
+
+#intro.off {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#intro h1 {
+  font: 600 clamp(48px, 8vw, 118px)/.92 'Cormorant Garamond', Georgia, serif;
+  overflow: hidden;
+}
+
+#intro h1 span {
+  display: block;
+}
+
+#intro h2 {
+  font: 600 clamp(14px, 1.35vw, 19px)/1.45 Manrope, sans-serif;
+  margin: 22px 0 10px;
+  color: var(--ac);
+}
+
+#intro p {
+  max-width: 44ch;
+  color: var(--mu);
+}
+
+#intro>* {
+  opacity: 0;
+}

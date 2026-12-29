@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Skills – Samiya Shaikh</title>
+
+  <script>
+    /* Loading screen is shown only once per browser tab session: hide it before first paint on later pages. */
+    try { if (sessionStorage.getItem('portfolio:loaderSeen')) document.documentElement.className += ' ld-done'; } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/panels.css">
+  <link rel="stylesheet" href="css/transitions.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body data-th="dark" data-section="skills">
+  <!-- Loading screen -->
+  <div id="ld">
+    <span>Loading the Portfolio...</span>
+    <i><b id="lb"></b></i>
+  </div>
+
+  <!-- 3D canvas and the layers drawn over it -->
+  <canvas id="gl" aria-label="Interactive 3D portfolio"></canvas>
+  <div id="vig"></div>
+  <div id="wipe"></div>
+
+  <!-- Header: brand, navigation, theme toggle -->
+  <header id="hd">
+    <a id="brand" href="index.html" aria-label="My Portfolio, home">MY PORTFOLIO</a>
+
+    <nav id="nav" aria-label="Sections">
+      <span id="ind"></span>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="education.html">Education</a>
+          <a href="projects.html">Projects</a>
+          <a href="skills.html" class="on" aria-current="page">Skills</a>
+          <a href="internships.html">Internships</a>
+          <a href="contact.html">Contact</a>
+    </nav>
+
+    <button id="th" aria-label="Switch to light mode">
+      <svg class="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4.5"/>
+        <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>
+      </svg>
+      <svg class="moon" viewBox="0 0 24 24">
+        <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Hover tooltip and the side info panel -->
+  <div id="tip"></div>
+  <aside id="pn" aria-live="polite"></aside>
+
+  <!-- Shown only when WebGL is not available -->
+  <div id="fb">
+    <h1>Samiya Shaikh</h1>
+    <p>
+      WebGL isn’t available. Reach me at
+      <a href="mailto:samiyashaikh11605@gmail.com">samiyashaikh11605@gmail.com</a>,
+      <a href="https://github.com/samiya1106">GitHub</a> or
+      <a href="https://www.linkedin.com/in/samiya-shaikh-40b76a279">LinkedIn</a>.
+    </p>
+  </div>
+
+  <!-- Libraries (CDN first, local copy in libs/ as a fallback) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>window.THREE || document.write('<script src="libs/three.min.js"><\/script>')</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>window.gsap || document.write('<script src="libs/gsap.min.js"><\/script>')</script>
+
+  <!-- Loads the scripts this page needs (see js/boot.js and js/config.js) -->
+  <script src="js/boot.js"></script>
+</body>
+</html>

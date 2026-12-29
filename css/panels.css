@@ -1,0 +1,186 @@
+/*
+ * Info panel, tooltip and the full-screen name overlay (About page), including their keyframe animations.
+ */
+
+#nm {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  pointer-events: none;
+  z-index: 9;
+  opacity: 0;
+  visibility: hidden;
+}
+
+#nm h1 {
+  position: relative;
+  font: 600 clamp(48px, 11.5vw, 200px)/1 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: .02em;
+  padding: 0 4vw;
+  background: linear-gradient(100deg, var(--s1) 0%, var(--s1) 38%, var(--s2) 50%, var(--s1) 62%, var(--s1) 100%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: shim 2.8s linear infinite;
+}
+
+#nm i {
+  position: absolute;
+  background: var(--ac);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  opacity: 0;
+  animation: tw 1.8s ease-in-out infinite;
+}
+
+@keyframes shim {
+  from {
+    background-position: 130% 0;
+  }
+
+  to {
+    background-position: -130% 0;
+  }
+}
+
+@keyframes tw {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(.2) rotate(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+#pn.on>* {
+  animation: rise .6s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+#pn.on>*:nth-child(3) {
+  animation-delay: .06s;
+}
+
+#pn.on>*:nth-child(4) {
+  animation-delay: .12s;
+}
+
+#pn.on>*:nth-child(5) {
+  animation-delay: .18s;
+}
+
+#pn.on>*:nth-child(n+6) {
+  animation-delay: .24s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+#tip {
+  position: fixed;
+  z-index: 7;
+  pointer-events: none;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  opacity: 0;
+  transition: opacity .2s;
+  transform: translate(14px, 14px);
+}
+
+#pn {
+  position: fixed;
+  right: 3vw;
+  top: 54%;
+  color: var(--pf);
+  width: min(440px, 92vw);
+  max-height: 70vh;
+  overflow: auto;
+  transform: translate(120%, -50%);
+  transition: transform .9s cubic-bezier(.2, .8, .2, 1), background .7s;
+  background: var(--pnl);
+  color: var(--pf);
+  border: 1px solid var(--bd);
+  padding: 34px 30px 30px;
+  border-radius: 10px;
+  z-index: 8;
+  box-shadow: 0 30px 80px #00000044;
+}
+
+#pn.on {
+  transform: translate(0, -50%);
+}
+
+#pn .k {
+  color: var(--ac);
+  font-size: 13px;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+#pn h3 {
+  font: 600 34px/1.05 'Cormorant Garamond', serif;
+  margin-bottom: 6px;
+}
+
+#pn h4 {
+  font-weight: 600;
+  color: var(--ac);
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+
+#pn p {
+  margin-bottom: 12px;
+  color: var(--mu);
+}
+
+#pn ul {
+  padding-left: 18px;
+  margin: 6px 0 16px;
+  color: var(--mu);
+}
+
+#pn li {
+  margin-bottom: 4px;
+}
+
+#pn .bt {
+  display: inline-block;
+  margin: 4px 8px 0 0;
+  padding: 10px 20px;
+  border-radius: 99px;
+  background: #2e75b5;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform .3s;
+}
+
+#pn .bt:hover {
+  transform: translateY(-2px);
+}
+
+#x {
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  background: none;
+  border: 0;
+  color: var(--pf);
+  font-size: 30px;
+  line-height: 1;
+}
